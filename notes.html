@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Sharing Platform</title>
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Notes Sharing Platform</h1>
+      <p>Upload, discover, and share study notes</p>
+    </div>
+    <button id="themeToggle" class="btn secondary">Toggle Theme</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Academic notes, organized for fast learning</h2>
+        <p>Browse by subject, tag, and institution. Save notes, rate them, and preview PDF/text instantly.</p>
+      </div>
+      <div class="hero-card">
+        <label class="upload-box">
+          <input type="file" id="noteFile" accept=".pdf,.txt" hidden />
+          <span>Upload PDF / Text Note</span>
+        </label>
+        <input type="text" id="noteTitle" placeholder="Note title" />
+        <input type="text" id="noteSubject" placeholder="Subject" />
+        <input type="text" id="noteTag" placeholder="Tag" />
+        <input type="text" id="noteInstitution" placeholder="Institution" />
+        <textarea id="noteDescription" placeholder="Short description"></textarea>
+        <button id="addNoteBtn" class="btn primary">Add Note</button>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input type="text" id="searchInput" placeholder="Search notes..." />
+      <select id="filterSubject">
+        <option value="">All Subjects</option>
+      </select>
+      <select id="filterInstitution">
+        <option value="">All Institutions</option>
+      </select>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar">
+        <h3>Quick Filters</h3>
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="saved">Saved</button>
+        <button class="chip" data-filter="toprated">Top Rated</button>
+        <button class="chip" data-filter="recent">Recent</button>
+      </aside>
+
+      <section>
+        <div id="notesGrid" class="notes-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="previewModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">×</button>
+      <h3 id="previewTitle"></h3>
+      <p id="previewMeta"></p>
+      <div id="previewBody" class="preview-body"></div>
+      <div class="rating-row">
+        <button class="btn secondary" id="saveBtn">Save Note</button>
+        <button class="btn secondary" id="rateUpBtn">★ Rate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="notes.js"></script>
+</body>
+</html>
